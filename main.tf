@@ -771,7 +771,7 @@ resource "azurerm_subnet" "appgw_subnet" {
 resource "azurerm_public_ip" "appgw_public_ip" {
   name                = "pip-az104-appgw"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   allocation_method = "Static"
   sku               = "Standard"
