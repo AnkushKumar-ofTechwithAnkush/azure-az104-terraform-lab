@@ -691,7 +691,7 @@ resource "azurerm_public_ip" "lb_public_ip" {
 resource "azurerm_lb" "az104_lb" {
   name                = "lb-az104-web"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   sku                 = "Standard"
 
   frontend_ip_configuration {
