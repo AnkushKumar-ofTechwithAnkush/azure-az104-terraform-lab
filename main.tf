@@ -1082,7 +1082,7 @@ resource "azurerm_linux_virtual_machine_scale_set" "az104_vmss" {
 
 resource "azurerm_monitor_autoscale_setting" "az104_vmss_autoscale" {
   name                = "autoscale-az104-vmss"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   location            = var.location
 
   target_resource_id = azurerm_linux_virtual_machine_scale_set.az104_vmss.id
