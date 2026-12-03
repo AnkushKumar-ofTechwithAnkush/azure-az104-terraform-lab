@@ -198,7 +198,7 @@ resource "azurerm_linux_virtual_machine" "web_vm" {
 
 resource "azurerm_storage_account" "az104_storage" {
   name                = var.storage_account_name
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   location            = var.location
 
   account_kind             = "StorageV2"
