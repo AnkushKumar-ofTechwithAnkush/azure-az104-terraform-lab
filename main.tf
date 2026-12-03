@@ -1150,7 +1150,7 @@ resource "azurerm_monitor_autoscale_setting" "az104_vmss_autoscale" {
 
 resource "azurerm_service_plan" "az104_app_plan" {
   name                = "asp-az104-linux"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   location            = var.location
 
   os_type  = "Linux"
