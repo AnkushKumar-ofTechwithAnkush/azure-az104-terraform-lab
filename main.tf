@@ -760,7 +760,7 @@ resource "azurerm_lb_rule" "web_http_rule" {
 
 resource "azurerm_subnet" "appgw_subnet" {
   name                 = "snet-application-gateway"
-  resource_group_name  = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   virtual_network_name = azurerm_virtual_network.az104_vnet.name
 
   address_prefixes = ["10.0.3.0/24"]
