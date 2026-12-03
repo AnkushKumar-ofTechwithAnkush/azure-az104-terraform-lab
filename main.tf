@@ -1028,7 +1028,7 @@ resource "azurerm_recovery_services_vault" "dr_vault" {
 
 resource "azurerm_linux_virtual_machine_scale_set" "az104_vmss" {
   name                = "vmss-az104-web"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   location            = var.location
 
   sku       = "Standard_B1s"
