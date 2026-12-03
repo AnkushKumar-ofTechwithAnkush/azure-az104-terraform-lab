@@ -445,7 +445,7 @@ resource "azurerm_monitor_metric_alert" "vm_cpu_alert" {
 resource "azurerm_recovery_services_vault" "az104_vault" {
   name                = "rsv-az104-dev"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   sku               = "Standard"
   storage_mode_type = "LocallyRedundant"
