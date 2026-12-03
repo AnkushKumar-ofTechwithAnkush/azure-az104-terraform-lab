@@ -945,7 +945,7 @@ resource "azurerm_storage_share" "az104_file_share" {
 resource "azurerm_user_assigned_identity" "az104_vm_uai" {
   name                = "id-az104-web-vm"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   tags = {
     Environment = var.environment
