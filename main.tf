@@ -309,7 +309,7 @@ resource "azurerm_management_lock" "storage_lock" {
 resource "azurerm_log_analytics_workspace" "az104_law" {
   name                = "law-az104-dev"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   sku               = "PerGB2018"
   retention_in_days = 30
