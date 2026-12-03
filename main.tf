@@ -507,7 +507,7 @@ resource "azurerm_virtual_network" "spoke_vnet" {
 
 resource "azurerm_subnet" "spoke_subnet" {
   name                 = "snet-spoke"
-  resource_group_name  = var.resource_group_name
+ resource_group_name = azurerm_resource_group.az104.name
   virtual_network_name = azurerm_virtual_network.spoke_vnet.name
 
   address_prefixes = ["10.20.1.0/24"]
