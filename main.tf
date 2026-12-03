@@ -518,7 +518,7 @@ resource "azurerm_subnet" "spoke_subnet" {
 resource "azurerm_virtual_network_peering" "main_to_spoke" {
   name = "peer-main-to-spoke"
 
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   virtual_network_name      = azurerm_virtual_network.az104_vnet.name
   remote_virtual_network_id = azurerm_virtual_network.spoke_vnet.id
