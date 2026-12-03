@@ -338,7 +338,7 @@ resource "azurerm_virtual_machine_extension" "azure_monitor_agent" {
 
 resource "azurerm_monitor_data_collection_rule" "linux_dcr" {
   name                = "dcr-az104-linux"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   location            = var.location
 
   destinations {
