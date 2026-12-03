@@ -1292,7 +1292,7 @@ resource "azurerm_container_group" "az104_private_aci" {
 
   name                = "aci-az104-private"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   os_type         = "Linux"
   ip_address_type = "Public"
