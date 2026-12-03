@@ -573,7 +573,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "blob_dns_vnet_link" {
 resource "azurerm_private_endpoint" "storage_blob_pe" {
   name                = "pe-az104-storage-blob"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   subnet_id = azurerm_subnet.app_subnet.id
 
