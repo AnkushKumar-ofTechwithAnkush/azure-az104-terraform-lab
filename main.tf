@@ -413,7 +413,7 @@ resource "azurerm_monitor_diagnostic_setting" "vm_diagnostics" {
 
 resource "azurerm_monitor_metric_alert" "vm_cpu_alert" {
   name                = "alert-az104-vm-high-cpu"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   scopes = [
     azurerm_linux_virtual_machine.web_vm.id
