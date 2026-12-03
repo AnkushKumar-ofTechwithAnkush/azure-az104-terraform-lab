@@ -25,3 +25,13 @@ terraform.rc
 # OS
 .DS_Store
 Thumbs.db
+
+# Terraform plan files
+*.tfplan
+*.plan
+
+# SSH private keys
+*.pem
+*.key
+id_rsa
+id_ed25519
