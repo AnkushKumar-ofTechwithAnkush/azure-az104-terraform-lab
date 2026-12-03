@@ -103,7 +103,7 @@ resource "azurerm_network_security_rule" "allow_ssh" {
   source_address_prefix      = var.admin_source_ip
   destination_address_prefix = "*"
 
-  resource_group_name         = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   network_security_group_name = azurerm_network_security_group.web_nsg.name
 }
 
