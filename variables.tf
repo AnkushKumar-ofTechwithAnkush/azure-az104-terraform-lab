@@ -145,3 +145,16 @@ variable "container_registry_name" {
   description = "Azure Container Registry name"
   type        = string
 }
+
+# Azure Container Registry Authentication Variables
+
+variable "acr_client_id" {
+  description = "Client ID used for ACR authentication"
+  type        = string
+}
+
+variable "acr_client_secret" {
+  description = "Client secret used for ACR authentication"
+  type        = string
+  sensitive   = true
+}
