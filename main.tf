@@ -618,7 +618,7 @@ resource "azurerm_route_table" "spoke_route_table" {
 
 resource "azurerm_route" "spoke_local_route" {
   name                = "route-spoke-local"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   route_table_name    = azurerm_route_table.spoke_route_table.name
 
   address_prefix = "10.20.0.0/16"
