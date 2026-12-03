@@ -30,7 +30,7 @@ resource "azurerm_virtual_network" "az104_vnet" {
 
 resource "azurerm_subnet" "web_subnet" {
   name                 = "snet-web"
-  resource_group_name  = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   virtual_network_name = azurerm_virtual_network.az104_vnet.name
   address_prefixes     = [var.web_subnet_address_prefix]
 }
@@ -40,7 +40,7 @@ resource "azurerm_subnet" "web_subnet" {
 
 resource "azurerm_subnet" "app_subnet" {
   name                 = "snet-app"
-  resource_group_name  = var.resource_group_name
+ resource_group_name = azurerm_resource_group.az104.name
   virtual_network_name = azurerm_virtual_network.az104_vnet.name
   address_prefixes     = [var.app_subnet_address_prefix]
 }
