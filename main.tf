@@ -51,7 +51,7 @@ resource "azurerm_subnet" "app_subnet" {
 resource "azurerm_network_security_group" "web_nsg" {
   name                = "nsg-web-az104"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   tags = {
     Environment = var.environment
@@ -66,7 +66,7 @@ resource "azurerm_network_security_group" "web_nsg" {
 resource "azurerm_network_security_group" "app_nsg" {
   name                = "nsg-app-az104"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   tags = {
     Environment = var.environment
