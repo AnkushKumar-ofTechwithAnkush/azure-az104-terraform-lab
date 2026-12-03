@@ -461,7 +461,7 @@ resource "azurerm_recovery_services_vault" "az104_vault" {
 
 resource "azurerm_backup_policy_vm" "linux_backup_policy" {
   name                = "policy-az104-linux-daily"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   recovery_vault_name = azurerm_recovery_services_vault.az104_vault.name
 
   timezone = "UTC"
