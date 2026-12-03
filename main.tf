@@ -550,7 +550,7 @@ resource "azurerm_virtual_network_peering" "spoke_to_main" {
 
 resource "azurerm_private_dns_zone" "blob_private_dns" {
   name                = "privatelink.blob.core.windows.net"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 }
 
 
