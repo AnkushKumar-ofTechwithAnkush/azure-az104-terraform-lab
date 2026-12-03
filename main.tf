@@ -128,7 +128,7 @@ resource "azurerm_public_ip" "vm_public_ip" {
 resource "azurerm_network_interface" "vm_nic" {
   name                = "nic-az104-web"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   ip_configuration {
     name                          = "internal"
