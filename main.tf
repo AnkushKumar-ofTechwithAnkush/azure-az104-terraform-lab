@@ -149,7 +149,7 @@ resource "azurerm_network_interface" "vm_nic" {
 resource "azurerm_linux_virtual_machine" "web_vm" {
   name                = var.vm_name
   computer_name       = "vm-az104-web"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   location            = var.location
   size                = var.vm_size
 
