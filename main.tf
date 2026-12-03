@@ -479,7 +479,7 @@ resource "azurerm_backup_policy_vm" "linux_backup_policy" {
 # Protect Linux VM using Azure Backup
 
 resource "azurerm_backup_protected_vm" "web_vm_backup" {
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   recovery_vault_name = azurerm_recovery_services_vault.az104_vault.name
 
   source_vm_id     = azurerm_linux_virtual_machine.web_vm.id
