@@ -1300,14 +1300,14 @@ resource "azurerm_container_group" "az104_private_aci" {
   restart_policy  = "Always"
 
   image_registry_credential {
-    server   = "az104ankushacr2026.azurecr.io"
+    server = azurerm_container_registry.az104_acr.login_server
     username = var.acr_client_id
     password = var.acr_client_secret
   }
 
   container {
     name   = "az104-private-web"
-    image  = "az104ankushacr2026.azurecr.io/az104-web-demo:v1"
+    image = "${azurerm_container_registry.az104_acr.login_server}/az104-web-demo:v1"
     cpu    = 1
     memory = 1.5
 
