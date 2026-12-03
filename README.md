@@ -204,11 +204,16 @@ azure-az104-terraform-lab/
 ├── .gitignore
 ├── .terraform.lock.hcl
 ├── README.md
+├── blob-storage-demo.txt
+│
 ├── main.tf
 ├── providers.tf
 ├── variables.tf
 ├── outputs.tf
-└── sample.txt
+│
+└── container-app/
+    ├── Dockerfile
+    └── index.html
 ```
 
 ### Terraform Configuration Files
