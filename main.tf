@@ -1273,7 +1273,7 @@ resource "azurerm_container_group" "az104_aci" {
 resource "azurerm_container_registry" "az104_acr" {
 
   name                = var.container_registry_name
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   location            = var.location
 
   sku           = "Basic"
