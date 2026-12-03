@@ -786,7 +786,7 @@ resource "azurerm_public_ip" "appgw_public_ip" {
 
 resource "azurerm_application_gateway" "az104_appgw" {
   name                = "appgw-az104-web"
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
   location            = var.location
 
   sku {
