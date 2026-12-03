@@ -606,7 +606,7 @@ resource "azurerm_private_endpoint" "storage_blob_pe" {
 resource "azurerm_route_table" "spoke_route_table" {
   name                = "rt-az104-spoke"
   location            = var.location
-  resource_group_name = var.resource_group_name
+  resource_group_name = azurerm_resource_group.az104.name
 
   tags = {
     Environment = var.environment
